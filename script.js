@@ -1,13 +1,12 @@
 const myLibrary = [];
 class Book {
-	constructor(title, author, pages, read, id) {
+	constructor(title, author, pages, read) {
 		this.title = title;
 		this.author = author;
 		this.pages = pages;
 		this.read = read;
-		this.id = id;
 	}
-
+id = crypto.randomUUID()
 	info() {
 		let wasRead;
 
@@ -20,11 +19,10 @@ class Book {
 	}
 }
 
-function 
-	addBookToLibrary(title, author, pages, read) {
-		const book = new Book(title, author, pages, read);
-		myLibrary.push(book);
-	}
+function addBookToLibrary(title, author, pages, read) {
+	const book = new Book(title, author, pages, read);
+	myLibrary.push(book);
+}
 
 function displayBooks() {
 	const holder = document.querySelector("#library");
@@ -36,7 +34,7 @@ function displayBooks() {
 		const card3 = document.createElement("p");
 		const card4 = document.createElement("p");
 		const item = document.createElement("div");
-		item.setAttribute("id", crypto.randomUUID());
+		item.dataset.card = book.id;
 		const removeBtn = document.createElement("button");
 		const switchBtn = document.createElement("button");
 		item.classList.add("book");
@@ -54,7 +52,13 @@ function displayBooks() {
 		});
 
 		removeBtn.addEventListener("click", () => {
-			item.remove();
+			const uuidToRemove = book.id;
+			const index = myLibrary.findIndex((item) => item.id === uuidToRemove);
+			if (index !== -1) {
+				myLibrary.splice(index, 1);
+				item.remove();
+				displayBooks();
+			}
 		});
 
 		item.appendChild(card1);
