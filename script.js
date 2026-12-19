@@ -6,7 +6,7 @@ class Book {
 		this.pages = pages;
 		this.read = read;
 	}
-id = crypto.randomUUID()
+	id = crypto.randomUUID();
 	info() {
 		let wasRead;
 
@@ -16,6 +16,9 @@ id = crypto.randomUUID()
 			wasRead = "was not read yet";
 		}
 		return wasRead;
+	}
+	toggleRead() {
+		this.read = !this.read;
 	}
 }
 
@@ -56,7 +59,6 @@ function displayBooks() {
 			const index = myLibrary.findIndex((item) => item.id === uuidToRemove);
 			if (index !== -1) {
 				myLibrary.splice(index, 1);
-				item.remove();
 				displayBooks();
 			}
 		});
@@ -71,10 +73,6 @@ function displayBooks() {
 		holder.appendChild(item);
 	}
 }
-
-Book.prototype.toggleRead = function () {
-	this.read = !this.read;
-};
 
 const dialogButton = document.querySelector("#dialog-button");
 const dialog = document.querySelector("#dialog");
