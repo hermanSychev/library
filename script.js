@@ -7,7 +7,6 @@ class Book {
 		this.read = read;
 		this.id = id;
 	}
-	id = crypto.randomUUID();
 
 	info() {
 		let wasRead;
